@@ -1,0 +1,95 @@
+<div class="container">
+
+    <!-- STICKY HEADER -->
+    <div class="sticky-header">
+
+        <!-- TOP NAVBAR -->
+        <header class="navbar">
+            <div class="logo">MovieFlix</div>
+
+            <div class="search-wrapper">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Search movies..." [(ngModel)]="searchText" (click)="onSearch()" />
+                </div>
+            </div>
+        </header>
+
+        <!-- CATEGORY NAV -->
+        <header class="home-header">
+            <nav class="category-nav">
+                <button class="category-btn" *ngFor="let category of headerPages" (click)="onCategorySelect(category)">
+                    {{ category.label }}
+                </button>
+            </nav>
+        </header>
+
+    </div>
+
+    <!-- LOADING -->
+    <div class="spinner-wrapper" *ngIf="store.loading()">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- ================= HOME (MULTI CATEGORY) ================= -->
+    <ng-container *ngIf="store.selectedCategory() === 'Home'">
+
+        <section *ngFor="let category of categories" class="category-section">
+
+            <h2 class="category-title">{{ category.label }}</h2>
+
+            <div class="movie-row">
+                <div class="movie-card" *ngFor="let movie of store.categoryMovies()[category.label]"
+                    (click)="goToDetails(movie.imdbID)">
+                    <img appLazyImg [lazySrc]="movie.Poster !== 'N/A' ? movie.Poster : 'assets/no-image.png'"
+                        alt="{{ movie.Title }}" />
+
+                    <div class="overlay">
+                        <h3>{{ movie.Title }}</h3>
+                        <span>{{ movie.Year }}</span>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </ng-container>
+
+    <!-- ================= CATEGORY / SEARCH RESULTS ================= -->
+    <ng-container *ngIf="store.selectedCategory() !== 'Home'">
+
+        <!-- NO MOVIES -->
+        <div class="no-movies" *ngIf="!store.loading() && store.movies().length === 0">
+            No movies found 😔
+        </div>
+
+        <!-- MOVIES GRID -->
+        <!-- HOME PAGE CATEGORIES -->
+        <section *ngFor="let category of categories" class="category-section">
+
+            <div class="category-header">
+                <h2>{{ category.label }}</h2>
+                <span class="view-all" (click)="onCategorySelect(category)">
+                    View All →
+                </span>
+            </div>
+
+            <div class="movie-row">
+                <div class="movie-card" *ngFor="let movie of store.categoryMovies()[category.label]"
+                    (click)="goToDetails(movie.imdbID)">
+                    <img appLazyImg [lazySrc]="movie.Poster !== 'N/A' ? movie.Poster : 'assets/no-image.png'"
+                        alt="{{ movie.Title }}" />
+
+                    <div class="overlay">
+                        <h3>{{ movie.Title }}</h3>
+                        <span>{{ movie.Year }}</span>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+
+    </ng-container>
+
+</div>

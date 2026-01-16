@@ -1,0 +1,30 @@
+<div class="container">
+
+    <!-- GENRE HEADER -->
+    <header class="genre-header">
+        <h1>{{ genreName | titlecase }} Movies</h1>
+    </header>
+
+    <!-- MOVIE GRID -->
+    <section class="movie-grid">
+
+        <div class="movie-card" *ngFor="let movie of store.genreMovies()" (click)="goToDetails(movie.imdbID)">
+
+            <img [src]="movie.Poster !== 'N/A' ? movie.Poster : 'assets/no-image.png'" alt="{{ movie.Title }}" />
+
+            <!-- HOVER OVERLAY -->
+            <div class="overlay">
+                <h3>{{ movie.Title }}</h3>
+                <span>{{ movie.Year }}</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- LOAD MORE -->
+    <div class="load-more">
+        <button (click)="loadMore()">Load More</button>
+    </div>
+
+</div>

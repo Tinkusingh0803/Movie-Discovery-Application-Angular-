@@ -1,0 +1,130 @@
+/* CONTAINER */
+.movie-details-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+    color: #000000;
+}
+
+/* HERO */
+.movie-hero {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.hero-poster {
+    width: 280px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+/* INFO */
+.hero-info {
+    flex: 1;
+}
+
+.title {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.year {
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+/* BADGES */
+.badges {
+    display: flex;
+    gap: 10px;
+    margin: 10px 0;
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+    color: #fff7f7;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: #222;
+    font-size: 13px;
+}
+
+/* RATING */
+.rating {
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.rating-percent {
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+/* GENRE */
+.genre {
+    margin: 10px 0;
+}
+
+/* WATCHLIST */
+.watchlist-btn {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #e50914;
+    border: none;
+    border-radius: 6px;
+    color: #000000;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.watchlist-btn.active {
+    background: #2ecc71;
+}
+
+/* PLOT */
+.movie-plot {
+    margin-top: 40px;
+}
+
+.movie-plot h2 {
+    margin-bottom: 10px;
+}
+
+/* LOADER */
+.spinner-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 70vh;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #333;
+    border-top: 5px solid #e50914;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .movie-hero {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .hero-poster {
+        width: 70%;
+    }
+}

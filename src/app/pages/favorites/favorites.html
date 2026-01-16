@@ -1,0 +1,41 @@
+<div class="favorites-container">
+
+    <h1 class="page-title">
+        My Watchlist ❤️ ({{ store.totalFavorites() }})
+    </h1>
+
+    <!-- LOADING -->
+    <div class="spinner-wrapper" *ngIf="store.loading()">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state" *ngIf="!store.loading() && store.favorites().length === 0">
+        <h2>No favorites yet 😔</h2>
+        <p>Add movies from details page</p>
+    </div>
+
+    <!-- FAVORITES GRID -->
+    <section class="favorites-grid" *ngIf="!store.loading() && store.favorites().length">
+
+        <div class="movie-card" *ngFor="let movie of store.favorites()">
+
+            <div class="poster-wrapper" (click)="goToDetails(movie.imdbID)">
+
+                <img [src]="movie.Poster !== 'N/A' ? movie.Poster : 'assets/no-image.png'" alt="{{ movie.Title }}" />
+
+                <div class="overlay">
+                    <h3>{{ movie.Title }}</h3>
+                    <span>{{ movie.Year }}</span>
+                </div>
+            </div>
+
+            <button class="remove-btn" (click)="remove(movie.imdbID)">
+                Remove ❌
+            </button>
+
+        </div>
+
+    </section>
+
+</div>

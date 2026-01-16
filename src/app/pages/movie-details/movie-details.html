@@ -1,0 +1,56 @@
+<!-- LOADER -->
+<div class="spinner-wrapper" *ngIf="!loading">
+    <div class="spinner"></div>
+</div>
+
+<!-- MOVIE DETAILS -->
+<div *ngIf="(movie$ | async) as movie" class="movie-details-container">
+
+    <!-- HERO SECTION -->
+    <section class="movie-hero">
+
+        <img class="hero-poster" [src]="movie.Poster" alt="{{ movie.Title }}" />
+
+        <div class="hero-info">
+
+            <h1 class="title">
+                {{ movie.Title }}
+                <span class="year">({{ movie.Year }})</span>
+            </h1>
+
+            <div class="badges">
+                <span class="badge">{{ movie.Rated }}</span>
+                <span class="badge">{{ movie.Runtime | runtime }}</span>
+                <span class="badge">{{ movie.Released }}</span>
+            </div>
+
+            <!-- IMDb Rating -->
+            <div class="rating">
+                ⭐ {{ movie.imdbRating }}/10
+                <span class="rating-percent">
+                    ({{ movie.imdbRating * 10 }}%)
+                </span>
+            </div>
+
+            <p class="genre"><strong>Genre:</strong> {{ movie.Genre }}</p>
+            <p><strong>Director:</strong> {{ movie.Director }}</p>
+            <p><strong>Main Actors:</strong> {{ movie.Actors }}</p>
+
+            <!-- WATCHLIST -->
+            <button class="watchlist-btn" (click)="toggleWatchlist(movie)" [class.active]="isInWatchlist(movie.imdbID)">
+
+                {{ isInWatchlist(movie.imdbID)
+                ? '✓ Added to Favourites'
+                : '+ Add to Favourites' }}
+            </button>
+
+        </div>
+    </section>
+
+    <!-- PLOT -->
+    <section class="movie-plot">
+        <h2>Plot Overview</h2>
+        <p>{{ movie.Plot }}</p>
+    </section>
+
+</div>

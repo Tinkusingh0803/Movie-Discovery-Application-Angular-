@@ -1,0 +1,51 @@
+<div class="search-page">
+
+    <!-- SEARCH HEADER -->
+    <header class="search-header">
+        <div class="search-input-wrapper">
+            <input type="text" placeholder="Search movies..." [formControl]="searchControl" />
+            <button class="clear-btn" *ngIf="searchControl.value" (click)="clearSearch()">
+                ✖
+            </button>
+        </div>
+
+        <!-- RECENT SEARCHES -->
+        <div class="recent-searches" *ngIf="store.recentSearches().length">
+            <span>Recent:</span>
+            <button *ngFor="let term of store.recentSearches()" (click)="selectRecent(term)">
+                {{ term }}
+            </button>
+        </div>
+    </header>
+
+    <!-- NO RESULTS -->
+    <div class="no-results" *ngIf="!store.loading() && store.movies().length === 0 && store.searchText()">
+        😔 No results found
+    </div>
+
+    <!-- MOVIE GRID -->
+    <section class="movie-grid">
+        <div class="movie-card" *ngFor="let movie of store.movies()" (click)="goToDetails(movie.imdbID)">
+
+            <img [src]="movie.Poster !== 'N/A' ? movie.Poster : 'assets/no-image.png'" alt="{{ movie.Title }}" />
+
+            <!-- HOVER OVERLAY -->
+            <div class="card-overlay">
+                <h3>{{ movie.Title }}</h3>
+                <span>{{ movie.Year }}</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LOAD MORE -->
+    <div class="load-more-wrapper">
+        <button class="load-more" *ngIf="store.hasMore() && !store.loading()" (click)="store.loadMore()">
+            Load More
+        </button>
+    </div>
+
+    <!-- LOADING -->
+    <div class="loading" *ngIf="store.loading()">Loading...</div>
+
+</div>
